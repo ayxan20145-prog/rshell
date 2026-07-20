@@ -2,6 +2,7 @@ use gethostname::gethostname;
 use std::{
     env,
     io::{self, Write},
+    path::Path,
     process::Command,
 };
 
@@ -12,7 +13,7 @@ fn main() {
 
     loop {
         let current_dir = env::current_dir().unwrap();
-        print!("[{}@{} {}]$ ", user, host, current_dir.display());
+        print!("[{}@{} {}]$ ", user, host, shorten_path(&current_dir));
         io::stdout().flush().unwrap();
 
         let mut input = String::new();
@@ -46,4 +47,11 @@ fn main() {
             },
         }
     }
+}
+fn shorten_path(path: &Path) -> String {
+    let home = env::var("HOME").unwrap();
+
+    let path = path.to_string_lossy();
+
+    path.replace(&home, "~")
 }
