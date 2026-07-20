@@ -1,11 +1,18 @@
+use gethostname::gethostname;
 use std::{
+    env,
     io::{self, Write},
     process::Command,
 };
 
 fn main() {
+    let user = env::var("USER").unwrap_or("unknown".to_string());
+    let gethostname = gethostname();
+    let host = gethostname.to_string_lossy();
+
     loop {
-        print!("$ ");
+        let current_dir = env::current_dir().unwrap();
+        print!("[{}@{} {}]$ ", user, host, current_dir.display());
         io::stdout().flush().unwrap();
 
         let mut input = String::new();
